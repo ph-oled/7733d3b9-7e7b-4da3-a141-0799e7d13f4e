@@ -1,5 +1,5 @@
 {
-  "name": "@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/gallery",
+  "name": "@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-gallery",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,12 +10,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css": "workspace:*",
-    "@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit": "workspace:*",
+    "@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css": "workspace:*",
+    "@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit": "workspace:*",
     "openapi-fetch": "^0.17.0"
   },
   "devDependencies": {
-    "@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/vite": "workspace:*",
+    "@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-vite": "workspace:*",
     "@types/node": "^22.0.0",
     "openapi-typescript": "^7.13.0",
     "typescript": "^5.7.0",

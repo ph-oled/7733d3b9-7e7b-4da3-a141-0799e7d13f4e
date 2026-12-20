@@ -1,4 +1,4 @@
-// @7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit — LuCI-flavoured prefabs for state-driven pages.
+// @pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit — LuCI-flavoured prefabs for state-driven pages.
 
 import { setMessages } from './i18n.js';
 

@@ -1,5 +1,5 @@
 // Status → Overview, modelled on LuCI's own overview page.
-import { definePage, section, infoTable, progress, graph, timeseries, fmt } from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit';
+import { definePage, section, infoTable, progress, graph, timeseries, fmt } from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit';
 import { api, must } from '../api';
 
 // Rolling buffers live at module scope so they survive between polls.

@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import u7733d3b9_7e7b_4da3_a141_0799e7d13f4e from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/vite';
+import u7733d3b9_7e7b_4da3_a141_0799e7d13f4e from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-vite';
 import { mockBackend } from './mock/backend.ts';
 
 export default defineConfig({

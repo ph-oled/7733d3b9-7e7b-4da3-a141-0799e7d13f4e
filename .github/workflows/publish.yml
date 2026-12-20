@@ -1,0 +1,87 @@
+name: Publish Packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - name: Check toolchain versions
+        run: |
+          node --version
+          npm --version
+          pnpm --version
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck and build
+        run: |
+          pnpm typecheck
+          pnpm build
+
+      - name: Verify tag matches package versions
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const expected = process.env.TAG_NAME.replace(/^v/, "");
+            for (const dir of ["packages/css", "packages/kit", "packages/vite"]) {
+              const pkg = JSON.parse(fs.readFileSync(`${dir}/package.json`, "utf8"));
+              if (pkg.version !== expected) {
+                console.error(`${pkg.name} version (${pkg.version}) does not match tag (${expected})`);
+                process.exit(1);
+              }
+            }
+            console.log(`All packages match version ${expected}`);
+          '
+
+      - name: Pack and publish packages
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          VERSION="${TAG_NAME#v}"
+          DIST_TAG="latest"
+          if [[ "$VERSION" == *-* ]]; then
+            DIST_TAG="next"
+          fi
+
+          TMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TMP_DIR"' EXIT
+
+          for dir in packages/css packages/kit packages/vite; do
+            NAME="$(node -p "require('./${dir}/package.json').name")"
+            if npm view "${NAME}@${VERSION}" version >/dev/null 2>&1; then
+              echo "Skipping ${NAME}@${VERSION} (already published)"
+              continue
+            fi
+
+            echo "Packing ${NAME}@${VERSION}..."
+            TARBALL="$(pnpm --dir "$dir" pack --pack-destination "$TMP_DIR" | tail -n 1)"
+
+            echo "Publishing ${NAME}@${VERSION} (tag: ${DIST_TAG})..."
+            npm publish "$TARBALL" --provenance --access public --tag "$DIST_TAG"
+          done

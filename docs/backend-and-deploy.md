@@ -16,7 +16,7 @@
 pnpm openapi-typescript openapi.yaml -o src/api/schema.d.ts
 ```
 
-（在示範應用中可執行 `pnpm --filter @7733d3b9-7e7b-4da3-a141-0799e7d13f4e/gallery gen:api`。）
+（在示範應用中可執行 `pnpm --filter @pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-gallery gen:api`。）
 
 2. 建立客戶端與 `must()` 包裝函式（`src/api/index.ts`），將 `{ data, error }` 轉為「回傳資料或拋出例外」，以配合 `definePage().load` 與 `button()` 的錯誤處理：
 
@@ -40,10 +40,10 @@ export async function must<T>(
 
 ### 方式二：使用內建 `fetchJSON()`
 
-不需要程式碼產生步驟時，可使用 `@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit` 內建的 `fetchJSON()`：
+不需要程式碼產生步驟時，可使用 `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit` 內建的 `fetchJSON()`：
 
 ```ts
-import { fetchJSON } from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit';
+import { fetchJSON } from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit';
 
 const status = await fetchJSON<Status>('/api/status');
 await fetchJSON('/api/services/caddy/restart', { method: 'POST', json: { force: false } });
@@ -57,7 +57,7 @@ await fetchJSON('/api/services/caddy/restart', { method: 'POST', json: { force: 
 
 ```ts
 import { defineConfig } from 'vite';
-import u7733d3b9_7e7b_4da3-a141-0799e7d13f4e from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/vite';
+import u7733d3b9_7e7b_4da3-a141-0799e7d13f4e from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-vite';
 
 export default defineConfig({
   base: '/admin/', // 必須以 "/" 開頭；所有產生的選單與重導向連結皆會帶上此前綴
@@ -143,8 +143,8 @@ u7733d3b9_7e7b_4da3-a141-0799e7d13f4e({
 2. 在 `src/main.ts` 載入翻譯表（可使用內建 `zh-Hant` 或自訂 `Record<string, string>`，鍵值清單見 [API 與設定參考](api-reference.md#多語系)）：
 
 ```ts
-import { configure } from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit';
-import zhHant from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit/messages/zh-Hant';
+import { configure } from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit';
+import zhHant from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit/messages/zh-Hant';
 
 configure({ messages: zhHant });
 ```
@@ -163,7 +163,7 @@ pnpm upstream:sync
 
 其他同步選項：
 
-- 指定上游分支、標籤或 commit：`node scripts/fetch-upstream.mjs --ref <ref> && pnpm --filter @7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css sync`
-- 使用本機既有的 `luci` 倉庫：`pnpm --filter @7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css sync /path/to/luci`
+- 指定上游分支、標籤或 commit：`node scripts/fetch-upstream.mjs --ref <ref> && pnpm --filter @pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css sync`
+- 使用本機既有的 `luci` 倉庫：`pnpm --filter @pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css sync /path/to/luci`
 
 同步完成後，請在淺色與深色模式下分別於 `pnpm dev` 與 `pnpm build && pnpm preview` 中檢查 `apps/gallery`，確認 `packages/css/src/extras.css` 與上游樣式沒有衝突。

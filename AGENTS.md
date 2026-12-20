@@ -22,7 +22,7 @@ pnpm dev                gallery dev server (mock backend at /api)
 pnpm build              kit types + gallery production build
 pnpm typecheck          tsc over kit (checkJs) and gallery
 pnpm upstream:sync      fetch openwrt/luci and re-vendor the CSS
-pnpm --filter @7733d3b9-7e7b-4da3-a141-0799e7d13f4e/gallery gen:api   regenerate src/api/schema.d.ts after editing openapi.yaml
+pnpm --filter @pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-gallery gen:api   regenerate src/api/schema.d.ts after editing openapi.yaml
 ```
 
 Before saying a change works: `pnpm typecheck` and `pnpm build` must pass.

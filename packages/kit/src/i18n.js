@@ -1,8 +1,8 @@
 // Minimal string table. Kit strings default to English (like LuCI);
 // call configure({ messages }) once in src/main.js to translate them.
 //
-//   import { configure } from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit';
-//   import zhHant from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit/messages/zh-Hant';
+//   import { configure } from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit';
+//   import zhHant from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit/messages/zh-Hant';
 //   configure({ messages: zhHant });
 
 /** @type {Record<string, string>} */

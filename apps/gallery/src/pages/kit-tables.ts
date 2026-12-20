@@ -1,4 +1,4 @@
-import { definePage, section, infoTable, dataTable, cell, tabs, badge, fmt, E } from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit';
+import { definePage, section, infoTable, dataTable, cell, tabs, badge, fmt, E } from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit';
 
 const disks = [
   { dev: 'nvme0n1', model: 'Samsung 980 Pro', size: 1000204886016, temp: 41, health: 'ok' },

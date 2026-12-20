@@ -1,8 +1,20 @@
 {
-  "name": "@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit",
-  "version": "0.1.0",
-  "description": "Tiny DOM runtime and LuCI-style prefabs (sections, tables, progress bars, modals, polling) for state-driven pages.",
+  "name": "@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit",
+  "version": "0.1.1",
+  "description": "A zero-dependency JavaScript runtime and LuCI-styled prefabs for multi-page static admin sites that poll HTTP backends and patch the DOM.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ph-oled/7733d3b9-7e7b-4da3-a141-0799e7d13f4e.git",
+    "directory": "packages/kit"
+  },
+  "homepage": "https://github.com/ph-oled/7733d3b9-7e7b-4da3-a141-0799e7d13f4e#readme",
+  "bugs": {
+    "url": "https://github.com/ph-oled/7733d3b9-7e7b-4da3-a141-0799e7d13f4e/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {

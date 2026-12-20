@@ -3,7 +3,7 @@
 import {
   definePage, section, field, textInput, select, checkbox, button, pageActions,
   readForm, notify, badge, E,
-} from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit';
+} from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit';
 import { api, must } from '../api';
 
 async function wake(ev: MouseEvent) {

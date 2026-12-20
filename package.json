@@ -1,5 +1,6 @@
 {
   "name": "7733d3b9-7e7b-4da3-a141-0799e7d13f4e",
+  "description": "A Vite plugin and JavaScript runtime that compiles a menu manifest and page modules into a multi-page LuCI-styled static admin site that polls HTTP backends and patches the DOM.",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.28.0",
@@ -7,12 +8,12 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "pnpm --filter @7733d3b9-7e7b-4da3-a141-0799e7d13f4e/gallery dev",
-    "build": "pnpm --filter @7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit build:types && pnpm --filter @7733d3b9-7e7b-4da3-a141-0799e7d13f4e/gallery build",
-    "preview": "pnpm --filter @7733d3b9-7e7b-4da3-a141-0799e7d13f4e/gallery preview",
+    "dev": "pnpm --filter @pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-gallery dev",
+    "build": "pnpm --filter @pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit build:types && pnpm --filter @pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-gallery build",
+    "preview": "pnpm --filter @pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-gallery preview",
     "typecheck": "pnpm -r --if-present typecheck",
     "upstream:fetch": "node scripts/fetch-upstream.mjs",
-    "upstream:sync": "node scripts/fetch-upstream.mjs && pnpm --filter @7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css sync"
+    "upstream:sync": "node scripts/fetch-upstream.mjs && pnpm --filter @pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css sync"
   },
   "license": "MIT AND Apache-2.0"
 }

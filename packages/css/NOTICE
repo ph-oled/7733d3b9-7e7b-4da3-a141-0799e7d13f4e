@@ -1,4 +1,4 @@
-@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css — MIT AND Apache-2.0
+@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css — MIT AND Apache-2.0
 
   vendor/cascade.css, vendor/mobile.css   Apache-2.0 (LICENSE-Apache-2.0)
       Copied unmodified from openwrt/luci, themes/luci-theme-bootstrap

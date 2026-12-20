@@ -1,6 +1,6 @@
 // System → Services: status badges + context-dependent action buttons.
 // Every button awaits the backend call, then the page reloads automatically.
-import { definePage, section, dataTable, badge, button, confirm, notify, cell, fmt } from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit';
+import { definePage, section, dataTable, badge, button, confirm, notify, cell, fmt } from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit';
 import { api, must, type Schemas } from '../api';
 
 type Service = Schemas['Service'];

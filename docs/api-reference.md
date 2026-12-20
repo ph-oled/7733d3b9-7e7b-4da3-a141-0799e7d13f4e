@@ -1,8 +1,8 @@
 # API 與設定參考
 
-本文件列出 `@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/vite`、`@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit` 與 `@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css` 的完整設定項與公開匯出。
+本文件列出 `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-vite`、`@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit` 與 `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css` 的完整設定項與公開匯出。
 
-## `@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/vite`
+## `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-vite`
 
 預設匯出為 Vite 插件函式 `u7733d3b9_7e7b_4da3-a141-0799e7d13f4e(options?)`（peerDependency：`vite >= 5`），另具名匯出 `buildMenu(spec)`。
 
@@ -42,7 +42,7 @@
 - 每個子節點的父路徑必須在 `menu.json` 中宣告（宣告順序不限），否則建置時報錯。
 - 未設 `page` 的分組節點與網站根路徑 `/`，在開發模式會回應 `302` 重導向，在建置產物中輸出跳轉用 `index.html`，導向其底下第一個有 `page` 的子孫節點。
 
-## `@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit`
+## `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit`
 
 ### 頁面與輪詢
 
@@ -154,19 +154,19 @@
 | --- | --- | --- |
 | `configure` | `configure({ messages })` | 在 `src/main.ts` 呼叫，覆寫內建字串表（未列出的鍵保留英文預設值） |
 | `t` | `t(key, ...args)` | 查表並依序替換字串中的 `%s` 佔位符 |
-| 內建語系包 | `import zhHant from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit/messages/zh-Hant'` | 繁體中文翻譯表 |
+| 內建語系包 | `import zhHant from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit/messages/zh-Hant'` | 繁體中文翻譯表 |
 
 內建可翻譯鍵值共 17 個：`Loading view…`、`Auto refresh`、`Paused`、`Connection lost · retry in %ss`、`Connection lost · retrying…`、`Failed to load this page`、`Retry`、`Dismiss`、`Cancel`、`OK`、`Close`、`Hide`、`Show`、`No data`、`Request failed: %s`、`avg`、`peak`。
 
-## `@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css`
+## `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css`
 
 ### 匯出路徑
 
-- `@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css`（與 `./index.css`）：完整合併樣式表，依序包含 `vendor/cascade.css`、包裹於 `@media only screen and (max-device-width: 854px)` 的 `vendor/mobile.css`，以及 `src/extras.css`。
-- `@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css/extras.css`：僅本專案補充的元件樣式（折線圖、工具列、日誌框、`.label.danger`、過期狀態與錯誤指示燈）。
-- `@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css/vendor/*`：上游原始檔案 `cascade.css`、`mobile.css` 與同步紀錄 `UPSTREAM.json`。
+- `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css`（與 `./index.css`）：完整合併樣式表，依序包含 `vendor/cascade.css`、包裹於 `@media only screen and (max-device-width: 854px)` 的 `vendor/mobile.css`，以及 `src/extras.css`。
+- `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css/extras.css`：僅本專案補充的元件樣式（折線圖、工具列、日誌框、`.label.danger`、過期狀態與錯誤指示燈）。
+- `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css/vendor/*`：上游原始檔案 `cascade.css`、`mobile.css` 與同步紀錄 `UPSTREAM.json`。
 
 ### 樣式慣例
 
-- 深色模式由 `<html data-darkmode="true">` 觸發，使用 `@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/vite` 時會依 `darkmode` 選項自動處理；單獨引入 CSS 時需自行設定該屬性。
+- 深色模式由 `<html data-darkmode="true">` 觸發，使用 `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-vite` 時會依 `darkmode` 選項自動處理；單獨引入 CSS 時需自行設定該屬性。
 - 若需為應用新增自訂樣式，建議在 `src/main.ts` 匯入 CSS 並沿用上游顏色與字體變數（如 `--primary-color-high`、`--text-color-medium`、`--border-color-medium`、`--background-color-high`、`--font-mono`），以維持淺色與深色模式一致。

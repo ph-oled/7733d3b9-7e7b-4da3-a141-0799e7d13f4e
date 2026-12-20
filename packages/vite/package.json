@@ -1,8 +1,20 @@
 {
-  "name": "@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/vite",
-  "version": "0.1.0",
-  "description": "Vite plugin: menu.json + page modules → static multi-page site with the luci-theme-bootstrap frame.",
+  "name": "@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-vite",
+  "version": "0.1.1",
+  "description": "A Vite plugin that compiles a menu manifest and page modules into a multi-page LuCI-styled static admin site.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ph-oled/7733d3b9-7e7b-4da3-a141-0799e7d13f4e.git",
+    "directory": "packages/vite"
+  },
+  "homepage": "https://github.com/ph-oled/7733d3b9-7e7b-4da3-a141-0799e7d13f4e#readme",
+  "bugs": {
+    "url": "https://github.com/ph-oled/7733d3b9-7e7b-4da3-a141-0799e7d13f4e/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "exports": {
     ".": {
@@ -18,7 +30,7 @@
     "vite": ">=5"
   },
   "dependencies": {
-    "@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css": "workspace:*",
-    "@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit": "workspace:*"
+    "@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css": "workspace:*",
+    "@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit": "workspace:*"
   }
 }

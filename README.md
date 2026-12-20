@@ -8,9 +8,9 @@
 
 | 套件 | 職責 | 授權 |
 | --- | --- | --- |
-| `@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css` | 從 `openwrt/luci` 同步的 `luci-theme-bootstrap` 樣式與補充樣式，可不搭配 JS 單獨使用 | `MIT AND Apache-2.0` |
-| `@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit` | 瀏覽器運行時與預製件：DOM 建構、局部修補、輪詢排程、表格、圖表、表單與通知 | `MIT` |
-| `@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/vite` | Vite 插件：讀取 `menu.json` 與 `src/pages/*`，輸出含頂欄、選單與分頁列的多頁 HTML | `MIT` |
+| `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css` | 從 `openwrt/luci` 同步的 `luci-theme-bootstrap` 樣式與補充樣式，可不搭配 JS 單獨使用 | `MIT AND Apache-2.0` |
+| `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit` | 瀏覽器運行時與預製件：DOM 建構、局部修補、輪詢排程、表格、圖表、表單與通知 | `MIT` |
+| `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-vite` | Vite 插件：讀取 `menu.json` 與 `src/pages/*`，輸出含頂欄、選單與分頁列的多頁 HTML | `MIT` |
 
 ## 適用場景與邊界
 
@@ -53,7 +53,7 @@ my-app/
 
 ```ts
 import { defineConfig } from 'vite';
-import u7733d3b9_7e7b_4da3-a141-0799e7d13f4e from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/vite';
+import u7733d3b9_7e7b_4da3-a141-0799e7d13f4e from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-vite';
 
 export default defineConfig({
   plugins: [u7733d3b9_7e7b_4da3-a141-0799e7d13f4e({ brand: 'my-box', lang: 'zh-Hant' })],
@@ -75,7 +75,7 @@ export default defineConfig({
 ```ts
 import {
   definePage, section, infoTable, progress, graph, timeseries, fetchJSON, fmt,
-} from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit';
+} from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit';
 
 interface Status {
   hostname: string;
@@ -110,13 +110,13 @@ export default definePage({
 ## 文件導覽
 
 - [運行機制與輪詢模型](docs/runtime-and-polling.md)：頁面生命週期、DOM 局部修補、互動保護規則、輪詢退避、SSE 推送與跨刷新狀態保存。
-- [API 與設定參考](docs/api-reference.md)：Vite 插件選項、`menu.json` 規則、`@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit` 全部預製件與函式簽章、`@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css` 匯出與樣式慣例。
+- [API 與設定參考](docs/api-reference.md)：Vite 插件選項、`menu.json` 規則、`@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit` 全部預製件與函式簽章、`@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css` 匯出與樣式慣例。
 - [後端整合與部署指南](docs/backend-and-deploy.md)：OpenAPI 型別客戶端、代理與子路徑部署、靜態託管設定、多語系配置與上游 LuCI 樣式同步。
 
 ## 授權與聲明
 
-本專案原創程式碼（`@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit`、`@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/vite`、`packages/css/src/extras.css` 與 `apps/gallery`）採 **MIT** 授權。
+本專案原創程式碼（`@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit`、`@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-vite`、`packages/css/src/extras.css` 與 `apps/gallery`）採 **MIT** 授權。
 
-`packages/css/vendor/` 內的 `cascade.css` 與 `mobile.css` 原樣複製自 `openwrt/luci` 的 `themes/luci-theme-bootstrap`，採 **Apache-2.0** 授權（該主題衍生自同樣採 Apache-2.0 的 Bootstrap v1.4.0）。因此 `@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css` 與建置產生的 `index.css` 授權標記為 `MIT AND Apache-2.0`。完整條文與歸屬資訊見 [LICENSE](LICENSE)、[NOTICE](NOTICE) 與 [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)。
+`packages/css/vendor/` 內的 `cascade.css` 與 `mobile.css` 原樣複製自 `openwrt/luci` 的 `themes/luci-theme-bootstrap`，採 **Apache-2.0** 授權（該主題衍生自同樣採 Apache-2.0 的 Bootstrap v1.4.0）。因此 `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css` 與建置產生的 `index.css` 授權標記為 `MIT AND Apache-2.0`。完整條文與歸屬資訊見 [LICENSE](LICENSE)、[NOTICE](NOTICE) 與 [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)。
 
 7733d3b9-7e7b-4da3-a141-0799e7d13f4e 與 OpenWrt 專案沒有關聯，也未獲其背書。

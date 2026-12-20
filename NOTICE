@@ -27,7 +27,7 @@ License, Version 2.0 (see LICENSES/Apache-2.0.txt):
   same media query upstream uses on its <link> tag, and 7733d3b9-7e7b-4da3-a141-0799e7d13f4e's own
   src/extras.css (MIT) is appended.
 
-The markup conventions used by @7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit (class names such as
+The markup conventions used by @pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit (class names such as
 .cbi-section, .cbi-value, .table/.tr/.td, .cbi-button-*) follow LuCI so that
 the upstream stylesheet applies; the JavaScript in this repository is an
 independent implementation and contains no LuCI source code.

@@ -1,4 +1,4 @@
-import { definePage, section, button, modal, closeModal, confirm, notify, field, textInput, readForm, E } from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit';
+import { definePage, section, button, modal, closeModal, confirm, notify, field, textInput, readForm, E } from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit';
 
 export default definePage({
   render: () => [

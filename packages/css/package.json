@@ -1,8 +1,20 @@
 {
-  "name": "@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css",
-  "version": "0.1.0",
-  "description": "The LuCI bootstrap theme stylesheet, synced from openwrt/luci, usable without OpenWrt or JavaScript.",
+  "name": "@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css",
+  "version": "0.1.1",
+  "description": "LuCI bootstrap theme stylesheet synced from openwrt/luci for LuCI-styled static admin sites, usable without OpenWrt or JavaScript.",
   "license": "MIT AND Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ph-oled/7733d3b9-7e7b-4da3-a141-0799e7d13f4e.git",
+    "directory": "packages/css"
+  },
+  "homepage": "https://github.com/ph-oled/7733d3b9-7e7b-4da3-a141-0799e7d13f4e#readme",
+  "bugs": {
+    "url": "https://github.com/ph-oled/7733d3b9-7e7b-4da3-a141-0799e7d13f4e/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "style": "./index.css",
   "exports": {

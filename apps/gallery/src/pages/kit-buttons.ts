@@ -1,4 +1,4 @@
-import { definePage, section, button, badge, progress, spinner, field, textInput, select, checkbox, E } from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit';
+import { definePage, section, button, badge, progress, spinner, field, textInput, select, checkbox, E } from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit';
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const demo = () => wait(1500);

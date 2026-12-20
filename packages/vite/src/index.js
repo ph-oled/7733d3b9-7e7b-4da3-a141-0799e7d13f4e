@@ -1,4 +1,4 @@
-// @7733d3b9-7e7b-4da3-a141-0799e7d13f4e/vite — menu.json + src/pages/*.{js,ts} → a static multi-page site
+// @pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-vite — menu.json + src/pages/*.{js,ts} → a static multi-page site
 // with the luci-theme-bootstrap page frame. No framework, one HTML per page.
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -183,7 +183,7 @@ export default function u7733d3b9_7e7b_4da3_a141_0799e7d13f4e(options = {}) {
       // Dev requests carry queries (?direct for <link> CSS, ?t= on HMR); keep them.
       const [bare, query] = id.split('?', 2);
       if (bare.startsWith(PAGE_PREFIX)) return VIRTUAL + bare.slice(PAGE_PREFIX.length).replace(/\.js$/, '');
-      if (bare === STYLE_URL) return (await resolveFromRoot(this, '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css')) + (query ? `?${query}` : '');
+      if (bare === STYLE_URL) return (await resolveFromRoot(this, '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css')) + (query ? `?${query}` : '');
       return null;
     },
 
@@ -194,7 +194,7 @@ export default function u7733d3b9_7e7b_4da3_a141_0799e7d13f4e(options = {}) {
       if (id.startsWith(VIRTUAL)) {
         const node = menu.byPath.get(id.slice(VIRTUAL.length));
         if (!node?.page) throw new Error(`[7733d3b9-7e7b-4da3-a141-0799e7d13f4e] unknown page ${id.slice(VIRTUAL.length)}`);
-        const kit = await resolveFromRoot(this, '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit');
+        const kit = await resolveFromRoot(this, '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit');
         const setup = setupFile();
         return [
           setup ? `import ${JSON.stringify(setup)};` : '',

@@ -1,10 +1,10 @@
 # 運行機制與輪詢模型
 
-本文件說明 `@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit` 的頁面生命週期、DOM 局部修補、互動保護規則、輪詢排程與跨刷新狀態保存。所有行為均不依賴外部框架。
+本文件說明 `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit` 的頁面生命週期、DOM 局部修補、互動保護規則、輪詢排程與跨刷新狀態保存。所有行為均不依賴外部框架。
 
 ## 頁面生命週期
 
-`@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/vite` 為 `menu.json` 中每個帶有 `page` 的節點產生一份 HTML（包含頂欄 `#topmenu`、分頁列 `#tabmenu`、標題 `#u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-title` 與內容容器 `#u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-body`），並在虛擬入口模組中依序執行：
+`@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-vite` 為 `menu.json` 中每個帶有 `page` 的節點產生一份 HTML（包含頂欄 `#topmenu`、分頁列 `#tabmenu`、標題 `#u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-title` 與內容容器 `#u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-body`），並在虛擬入口模組中依序執行：
 
 1. 若專案存在 `setup` 模組（預設為 `src/main.{ts,js}`），先載入該模組。
 2. 呼叫 `mount(page, { path, title })`，其中 `ctx.params` 自動帶入目前網址的 `URLSearchParams`。
@@ -83,7 +83,7 @@ export default definePage({
 若後端支援 Server-Sent Events，可將 `poll` 改為物件形式並接入 `sse()`：
 
 ```ts
-import { definePage, sse, fetchJSON } from '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit';
+import { definePage, sse, fetchJSON } from '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit';
 
 export default definePage({
   load: () => fetchJSON('/api/events-snapshot'),

@@ -10,17 +10,17 @@ importers:
 
   apps/gallery:
     dependencies:
-      '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css':
+      '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css':
         specifier: workspace:*
         version: link:../../packages/css
-      '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit':
+      '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit':
         specifier: workspace:*
         version: link:../../packages/kit
       openapi-fetch:
         specifier: ^0.17.0
         version: 0.17.0
     devDependencies:
-      '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/vite':
+      '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-vite':
         specifier: workspace:*
         version: link:../../packages/vite
       '@types/node':
@@ -46,10 +46,10 @@ importers:
 
   packages/vite:
     dependencies:
-      '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css':
+      '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css':
         specifier: workspace:*
         version: link:../css
-      '@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit':
+      '@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit':
         specifier: workspace:*
         version: link:../kit
       vite:
