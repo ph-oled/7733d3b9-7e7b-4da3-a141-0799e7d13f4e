@@ -1,0 +1,31 @@
+{
+  "status": { "title": "狀態", "order": 10 },
+  "status/overview": { "title": "總覽", "order": 10, "page": "overview" },
+  "status/processes": {
+    "title": "進程",
+    "order": 20,
+    "page": "processes",
+    "description": "目前正在運行的進程及其資源佔用。可以按欄位排序，或向進程發送信號。"
+  },
+  "status/logs": { "title": "系統日誌", "order": 30, "page": "logs" },
+
+  "system": { "title": "系統", "order": 20 },
+  "system/services": {
+    "title": "服務",
+    "order": 10,
+    "page": "services",
+    "description": "啟動、停止或重啟後端管理的服務。狀態每 5 秒自動刷新。"
+  },
+  "system/actions": {
+    "title": "操作",
+    "order": 20,
+    "page": "actions",
+    "description": "一次性的動作表單，以及用來模擬後端故障的除錯開關。"
+  },
+
+  "kit": { "title": "元件", "order": 90 },
+  "kit/gallery": { "title": "元件一覽", "order": 10 },
+  "kit/gallery/buttons": { "title": "按鈕與標籤", "order": 10, "page": "kit-buttons" },
+  "kit/gallery/tables": { "title": "表格與分頁", "order": 20, "page": "kit-tables" },
+  "kit/gallery/feedback": { "title": "彈窗與通知", "order": 30, "page": "kit-feedback" }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/gallery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "gen:api": "openapi-typescript openapi.yaml -o src/api/schema.d.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css": "workspace:*",
+    "@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit": "workspace:*",
+    "openapi-fetch": "^0.17.0"
+  },
+  "devDependencies": {
+    "@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/vite": "workspace:*",
+    "@types/node": "^22.0.0",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.7.0",
+    "vite": "^8.4.0"
+  }
+}

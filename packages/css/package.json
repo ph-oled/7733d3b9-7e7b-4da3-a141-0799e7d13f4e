@@ -1,0 +1,29 @@
+{
+  "name": "@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/css",
+  "version": "0.1.0",
+  "description": "The LuCI bootstrap theme stylesheet, synced from openwrt/luci, usable without OpenWrt or JavaScript.",
+  "license": "MIT AND Apache-2.0",
+  "type": "module",
+  "style": "./index.css",
+  "exports": {
+    ".": "./index.css",
+    "./index.css": "./index.css",
+    "./extras.css": "./src/extras.css",
+    "./vendor/*": "./vendor/*"
+  },
+  "files": [
+    "index.css",
+    "src",
+    "vendor",
+    "NOTICE",
+    "LICENSE",
+    "LICENSE-Apache-2.0"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "prepare": "node scripts/sync.mjs --no-upstream",
+    "sync": "node scripts/sync.mjs"
+  }
+}

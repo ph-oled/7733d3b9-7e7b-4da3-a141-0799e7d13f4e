@@ -1,0 +1,6 @@
+node_modules/
+dist/
+upstream/
+*.tsbuildinfo
+.DS_Store
+packages/kit/types/

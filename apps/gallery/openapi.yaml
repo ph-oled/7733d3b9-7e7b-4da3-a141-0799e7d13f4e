@@ -1,0 +1,254 @@
+openapi: 3.1.0
+info:
+  title: gallery mock backend
+  version: 0.1.0
+  description: |
+    The API the gallery pages call. In development it is served by
+    mock/backend.ts; replace it with your Go / Rust / FastAPI service that
+    exposes the same spec (or your own spec), then run `pnpm gen:api`.
+servers:
+  - url: /api
+
+paths:
+  /status:
+    get:
+      operationId: getStatus
+      responses:
+        '200':
+          description: System, memory, storage and network counters
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Status' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /services:
+    get:
+      operationId: listServices
+      responses:
+        '200':
+          description: Services
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Service' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /services/{name}/{action}:
+    post:
+      operationId: controlService
+      parameters:
+        - { name: name, in: path, required: true, schema: { type: string } }
+        - name: action
+          in: path
+          required: true
+          schema: { type: string, enum: [start, stop, restart] }
+      responses:
+        '200':
+          description: New service state
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Service' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /processes:
+    get:
+      operationId: listProcesses
+      responses:
+        '200':
+          description: Running processes
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Process' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /processes/{pid}/signal:
+    post:
+      operationId: signalProcess
+      parameters:
+        - { name: pid, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [signal]
+              properties:
+                signal: { type: integer, enum: [1, 9, 15] }
+      responses:
+        '204': { description: Sent }
+        '404': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /logs:
+    get:
+      operationId: getLogs
+      responses:
+        '200':
+          description: Most recent log lines, oldest first
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/LogLine' }
+        '503': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: clearLogs
+      responses:
+        '204': { description: Cleared }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /actions/wol:
+    post:
+      operationId: wakeOnLan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mac, iface]
+              properties:
+                mac: { type: string, pattern: '^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$' }
+                iface: { type: string }
+                broadcast: { type: boolean }
+      responses:
+        '200':
+          description: Sent
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message]
+                properties:
+                  message: { type: string }
+        '400': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /debug/fault:
+    get:
+      operationId: getFault
+      responses:
+        '200':
+          description: Whether the mock is simulating an outage
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Fault' }
+    put:
+      operationId: setFault
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Fault' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Fault' }
+
+components:
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error: { type: string }
+
+  schemas:
+    Status:
+      type: object
+      required: [system, memory, swap, storage, network]
+      properties:
+        system:
+          type: object
+          required: [hostname, model, arch, kernel, version, localtime, uptime, load]
+          properties:
+            hostname: { type: string }
+            model: { type: string }
+            arch: { type: string }
+            kernel: { type: string }
+            version: { type: string }
+            localtime: { type: integer, description: Unix seconds }
+            uptime: { type: integer, description: Seconds }
+            load:
+              type: array
+              items: { type: number }
+              minItems: 3
+              maxItems: 3
+        memory:
+          type: object
+          required: [total, available, buffered, cached]
+          properties:
+            total: { type: integer }
+            available: { type: integer }
+            buffered: { type: integer }
+            cached: { type: integer }
+        swap:
+          type: object
+          required: [total, free]
+          properties:
+            total: { type: integer }
+            free: { type: integer }
+        storage:
+          type: array
+          items:
+            type: object
+            required: [mount, total, used]
+            properties:
+              mount: { type: string }
+              total: { type: integer }
+              used: { type: integer }
+        network:
+          type: object
+          required: [rx_bytes, tx_bytes]
+          properties:
+            rx_bytes: { type: integer, description: Monotonic counter }
+            tx_bytes: { type: integer, description: Monotonic counter }
+
+    Service:
+      type: object
+      required: [name, description, status, enabled]
+      properties:
+        name: { type: string }
+        description: { type: string }
+        status: { type: string, enum: [running, stopped, failed] }
+        pid: { type: [integer, 'null'] }
+        since: { type: [integer, 'null'], description: Unix seconds of last state change }
+        enabled: { type: boolean }
+
+    Process:
+      type: object
+      required: [pid, user, command, cpu, mem]
+      properties:
+        pid: { type: integer }
+        user: { type: string }
+        command: { type: string }
+        cpu: { type: number, description: Percent }
+        mem: { type: number, description: Percent }
+
+    LogLine:
+      type: object
+      required: [seq, time, level, source, message]
+      properties:
+        seq: { type: integer }
+        time: { type: integer, description: Unix milliseconds }
+        level: { type: string, enum: [debug, info, warn, error] }
+        source: { type: string }
+        message: { type: string }
+
+    Fault:
+      type: object
+      required: [enabled]
+      properties:
+        enabled: { type: boolean }

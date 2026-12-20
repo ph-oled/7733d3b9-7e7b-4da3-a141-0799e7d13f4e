@@ -1,0 +1,31 @@
+{
+  "name": "@7733d3b9-7e7b-4da3-a141-0799e7d13f4e/kit",
+  "version": "0.1.0",
+  "description": "Tiny DOM runtime and LuCI-style prefabs (sections, tables, progress bars, modals, polling) for state-driven pages.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./messages/*": {
+      "types": "./types/messages/*.d.ts",
+      "default": "./src/messages/*.js"
+    }
+  },
+  "files": [
+    "src",
+    "types",
+    "LICENSE"
+  ],
+  "scripts": {
+    "prepare": "tsc -p tsconfig.json",
+    "build:types": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

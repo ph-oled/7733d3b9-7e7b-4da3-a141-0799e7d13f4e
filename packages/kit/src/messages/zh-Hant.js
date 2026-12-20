@@ -1,0 +1,20 @@
+/** @type {Record<string, string>} */
+export default {
+  'Loading view…': '正在載入…',
+  'Auto refresh': '自動刷新',
+  'Paused': '已暫停',
+  'Connection lost · retry in %ss': '連線中斷 · %s 秒後重試',
+  'Connection lost · retrying…': '連線中斷 · 正在重試…',
+  'Failed to load this page': '無法載入此頁面',
+  'Retry': '重試',
+  'Dismiss': '關閉',
+  'Cancel': '取消',
+  'OK': '確定',
+  'Close': '關閉',
+  'Hide': '隱藏',
+  'Show': '顯示',
+  'No data': '沒有資料',
+  'Request failed: %s': '請求失敗：%s',
+  'avg': '平均',
+  'peak': '峰值',
+};

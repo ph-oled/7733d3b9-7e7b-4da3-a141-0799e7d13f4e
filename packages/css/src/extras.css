@@ -1,0 +1,130 @@
+/* 7733d3b9-7e7b-4da3-a141-0799e7d13f4e additions.
+ * Only things upstream does not have. Everything reuses the upstream
+ * variables, so light/dark mode keeps working without extra rules. */
+
+/* Poll indicator: error state (upstream only has active/inactive). */
+header [data-indicator][data-style="error"] {
+	color: var(--on-error-color);
+	background-color: var(--error-color-high);
+}
+
+/* Red badge (upstream .label.important is blue). */
+.label.danger {
+	background-color: var(--error-color-high);
+	color: var(--on-error-color);
+}
+
+/* Initial "Loading view…" spinner, same placement as upstream #view > .spinning */
+#u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-body > .spinning:only-child {
+	display: table;
+	margin: 15vh auto;
+}
+
+/* Last refresh failed: keep showing old data, but dimmed. */
+#u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-body.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-stale {
+	opacity: .6;
+	transition: opacity .3s;
+}
+
+/* Section header with a right-aligned toggle, as on Status → Overview. */
+.cbi-title > h3 {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.cbi-title > h3 > .label[role="button"] {
+	cursor: pointer;
+	min-width: 4em;
+	text-align: center;
+}
+
+/* Log viewer: same look as upstream #syslog, usable more than once per page. */
+textarea.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-log {
+	width: 100%;
+	color: var(--text-color-highest);
+	margin-bottom: 18px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	line-height: 1.4;
+	resize: vertical;
+	white-space: pre;
+}
+
+/* Toolbar row above a table or log (filter input + buttons). */
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5em;
+	align-items: center;
+	margin-bottom: 1em;
+}
+
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-toolbar > .u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-spacer {
+	flex: 1;
+}
+
+/* Realtime graph */
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-graph {
+	margin-bottom: 1em;
+}
+
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-graph svg {
+	display: block;
+	width: 100%;
+	border: 1px solid var(--border-color-medium);
+	border-radius: 3px;
+	background: var(--background-color-high);
+}
+
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-graph .grid {
+	stroke: var(--border-color-low);
+	stroke-width: 1;
+}
+
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-graph-plot {
+	position: relative;
+}
+
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-graph .grid-label {
+	position: absolute;
+	right: 6px;
+	font-size: 10px;
+	color: var(--text-color-medium);
+	pointer-events: none;
+}
+
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-graph .series {
+	fill-opacity: .12;
+	stroke-width: 1.5;
+	vector-effect: non-scaling-stroke;
+}
+
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-graph-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .25em 1.5em;
+	margin-top: .5em;
+	font-size: 12px;
+	color: var(--text-color-high);
+}
+
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-graph-legend .swatch {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	margin-right: .4em;
+	vertical-align: -1px;
+}
+
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-graph-legend .stat {
+	color: var(--text-color-medium);
+	margin-left: .5em;
+}
+
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-c1 { --c: var(--primary-color-high); }
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-c2 { --c: var(--success-color-high); }
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-c3 { --c: var(--warn-color-high); }
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-c4 { --c: var(--error-color-high); }
+.u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-graph .series, .u-7733d3b9-7e7b-4da3-a141-0799e7d13f4e-graph-legend .swatch { stroke: var(--c); fill: var(--c); background: var(--c); }
