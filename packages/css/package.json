@@ -1,6 +1,6 @@
 {
   "name": "@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "LuCI bootstrap theme stylesheet synced from openwrt/luci for LuCI-styled static admin sites, usable without OpenWrt or JavaScript.",
   "license": "MIT AND Apache-2.0",
   "repository": {

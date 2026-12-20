@@ -37,6 +37,13 @@ pnpm build        # 產生 kit 型別並建置 apps/gallery/dist/
 
 ## 最小應用範例
 
+安裝套件（`@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-vite` 已相依 `css` 與 `kit`；單獨使用樣式時可只安裝 `@pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-css`）：
+
+```sh
+pnpm add @pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-kit
+pnpm add -D @pholed/7733d3b9-7e7b-4da3-a141-0799e7d13f4e-vite vite
+```
+
 一個應用的基本目錄結構如下：
 
 ```text
